@@ -40,6 +40,7 @@ struct CreateUserMigration: AsyncMigration {
     try await database.schema(User.schema)
       .delete()
     
-    try await database.enum(PersonGender.schema).delete()
+    try await database.enum(PersonGender.schema)
+      .delete()
   }
 }

@@ -39,4 +39,20 @@ enum Constraints {
       static let validator: Validator<UInt8> = .range(75...250)
     }
   }
+  
+  enum Workout {
+    enum DateTime {
+      static let min: Date = Date.from(year: 2001, month: 1, day: 1)
+      static let max: Date = .now.addingTimeInterval(3600 * 24 * 365)
+      static let validator: Validator<Date> = .range(min...max)
+    }
+    
+    enum DurationInMinutes {
+      static let validator: Validator<UInt16> = .range(1...720) // 1min à 12h
+    }
+    
+    enum EnergyBurnedInKilocalories {
+      static let validator: Validator<UInt16> = .range(0...5_000)
+    }
+  }
 }

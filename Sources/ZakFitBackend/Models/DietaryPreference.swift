@@ -7,10 +7,10 @@
 //  
 
 enum DietaryPreference: String, Codable, CaseIterable {
-  case vegetarianDiet
-  case lowAddedSugars
-  case lowSalt
-  case highIron
-  case highFiber
-  case highProtein
+  case vegetarianDiet = "vegetarian_diet"
+  case lowAddedSugars = "low_added_sugars"
+  case lowSalt = "low_salt"
+  case highIron = "high_iron"
+  case highFiber = "high_fiber"
+  case highProtein = "high_protein"
 }

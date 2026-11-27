@@ -9,6 +9,11 @@ func configure(_ app: Application) async throws {
   // uncomment to serve files from /Public folder
   // app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
   
+  let urlDecoder = URLEncodedFormDecoder(
+    configuration: .init(dateDecodingStrategy: .iso8601)
+  )
+  ContentConfiguration.global.use(urlDecoder: urlDecoder)
+  
   app.databases.use(DatabaseConfigurationFactory.mysql(
     hostname: Environment.get("DATABASE_HOST") ?? "localhost",
     port: Environment.get("DATABASE_PORT").flatMap(Int.init(_:)) ?? MySQLConfiguration.ianaPortNumber,
@@ -18,6 +23,7 @@ func configure(_ app: Application) async throws {
   ), as: .mysql)
   
   app.migrations.add(CreateUserMigration())
+  app.migrations.add(CreateWorkoutMigration())
   
   try await app.autoMigrate()
   
