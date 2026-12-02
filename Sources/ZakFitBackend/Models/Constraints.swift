@@ -55,4 +55,30 @@ enum Constraints {
       static let validator: Validator<UInt16> = .range(0...5_000)
     }
   }
+  
+  enum Meal {
+    enum DateTime {
+      static let min: Date = Date.from(year: 2001, month: 1, day: 1)
+      static let max: Date = .now.addingTimeInterval(3600 * 24 * 30)
+      static let validator: Validator<Date> = .range(min...max)
+    }
+    
+    enum Food {
+      enum Name {
+        static let validator: Validator<String> = !.empty && .count(...70)
+      }
+      
+      enum QuantityInGrams {
+        static let validator: Validator<UInt16> = .range(10...2_000)
+      }
+      
+      enum QuantityInUnit {
+        static let validator: Validator<UInt16> = .range(1...200)
+      }
+      
+      enum EnergyInKilocalories {
+        static let validator: Validator<UInt16> = .range(0...5_000)
+      }
+    }
+  }
 }
