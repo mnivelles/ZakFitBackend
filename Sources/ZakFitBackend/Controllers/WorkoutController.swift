@@ -21,7 +21,8 @@ struct WorkoutController: RouteCollection {
     protectedWorkouts.post(use: create)
   }
   
-  private func list(req: Request) async throws -> [WorkoutOutput] {
+  @Sendable
+  func list(req: Request) async throws -> [WorkoutOutput] {
     let user = try req.auth.require(User.self)
     let userID = try user.requireID()
     
@@ -91,7 +92,8 @@ struct WorkoutController: RouteCollection {
     return try workouts.map { try WorkoutOutput($0) }
   }
   
-  private func create(req: Request) async throws -> Response {
+  @Sendable
+  func create(req: Request) async throws -> Response {
     let user = try req.auth.require(User.self)
     let userID = try user.requireID()
     

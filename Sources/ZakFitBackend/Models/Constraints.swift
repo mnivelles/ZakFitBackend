@@ -12,15 +12,15 @@ enum Constraints {
   
   enum User {
     enum FirstName {
-      static let validator: Validator<String> = .count(1...50)
+      static let validator: Validator<String> = !.empty && .count(...50)
     }
     
     enum LastName {
-      static let validator: Validator<String> = .count(1...50)
+      static let validator: Validator<String> = !.empty && .count(...50)
     }
     
     enum Email {
-      static let validator: Validator<String> = .count(1...254) && .email
+      static let validator: Validator<String> = !.empty && .count(...254) && .email
     }
     
     enum Password {
@@ -43,7 +43,7 @@ enum Constraints {
   enum Workout {
     enum DateTime {
       static let min: Date = Date.from(year: 2001, month: 1, day: 1)
-      static let max: Date = .now.addingTimeInterval(3600 * 24 * 365)
+      static let max: Date = .now.addingTimeInterval(3600 * 24 * 30)
       static let validator: Validator<Date> = .range(min...max)
     }
     

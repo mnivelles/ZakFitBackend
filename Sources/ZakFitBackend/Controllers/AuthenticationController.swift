@@ -18,7 +18,8 @@ struct AuthenticationController: RouteCollection {
     publicAuth.post("login", use: logIn)
   }
   
-  private func register(req: Request) async throws -> Response {
+  @Sendable
+  func register(req: Request) async throws -> Response {
     try AuthRegisterInput.validate(content: req)
     
     let input = try req.content.decode(AuthRegisterInput.self)
@@ -43,7 +44,8 @@ struct AuthenticationController: RouteCollection {
       .encodeResponse(status: .created, for: req)
   }
   
-  private func logIn(req: Request) async throws -> AuthOutput {
+  @Sendable
+  func logIn(req: Request) async throws -> AuthOutput {
     try AuthLogInInput.validate(content: req)
     
     let input = try req.content.decode(AuthLogInInput.self)

@@ -20,7 +20,8 @@ struct UserController: RouteCollection {
     protectedUsers.get("me", use: profile)
   }
   
-  private func profile(req: Request) async throws -> UserOutput {
+  @Sendable
+  func profile(req: Request) async throws -> UserOutput {
     let user = try req.auth.require(User.self)
     
     return try UserOutput(user)
