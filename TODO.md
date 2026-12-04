@@ -7,4 +7,5 @@
 - [ ] filtrer avec fromDate et lastDate doit prendre en compte que la Date, pas l'heure
 - [ ] normalizedName est-il nécessaire pour CiqualFood ? Est-ce que les accents sont ignorés ?
 - [ ] Mettre à jour table\_ciqual avec plus d'aliments
-
+- [ ] Une requete en Raw SQL
+- [ ] 
