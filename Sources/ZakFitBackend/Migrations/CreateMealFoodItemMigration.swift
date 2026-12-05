@@ -49,5 +49,11 @@ struct CreateMealFoodItemMigration: AsyncMigration {
   func revert(on database: any Database) async throws {
     try await database.schema(MealFoodItem.schema)
       .delete()
+    
+    try await database.enum(Meal.FoodSource.schema)
+      .delete()
+    
+    try await database.enum(Meal.QuantityUnit.schema)
+      .delete()
   }
 }

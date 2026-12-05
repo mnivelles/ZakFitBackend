@@ -52,7 +52,7 @@ enum Constraints {
     }
     
     enum EnergyBurnedInKilocalories {
-      static let validator: Validator<UInt16> = .range(0...5_000)
+      static let validator: Validator<UInt16> = .range(0...8_000)
     }
   }
   
@@ -77,8 +77,14 @@ enum Constraints {
       }
       
       enum EnergyInKilocalories {
-        static let validator: Validator<UInt16> = .range(0...5_000)
+        static let validator: Validator<UInt16> = .range(0...8_000)
       }
+    }
+  }
+  
+  enum CalorieGoal {
+    enum EnergyInKilocalories {
+      static let validator: Validator<UInt16> = .range(500...8_000)
     }
   }
 }

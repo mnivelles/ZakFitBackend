@@ -45,6 +45,9 @@ final class User: Model, @unchecked Sendable {
   @Field(key: "allergens")
   var allergens: Set<Allergen>
   
+  @OptionalChild(for: \.$user)
+  var dailyCalorieGoal: DailyCalorieGoal?
+  
   @Timestamp(key: "created_at", on: .create)
   var createdAt: Date?
   
