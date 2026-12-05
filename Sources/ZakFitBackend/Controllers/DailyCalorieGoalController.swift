@@ -19,6 +19,8 @@ struct DailyCalorieGoalController: RouteCollection {
     
     protectedGoals.post(use: create)
     protectedGoals.get(use: show)
+    protectedGoals.put(use: update)
+    protectedGoals.delete(use: delete)
   }
   
   @Sendable
@@ -52,12 +54,52 @@ struct DailyCalorieGoalController: RouteCollection {
   @Sendable
   func show(req: Request) async throws -> DailyCalorieGoalOutput {
     let user = try req.auth.require(User.self)
-    let userID = try user.requireID()
     
     guard let goal = try await user.$dailyCalorieGoal.get(on: req.db) else {
       throw DailyCalorieGoalError.notFound
     }
     
     return try DailyCalorieGoalOutput(goal)
+  }
+  
+  @Sendable
+  func update(req: Request) async throws -> DailyCalorieGoalOutput {
+    let user = try req.auth.require(User.self)
+    
+    try DailyCalorieGoalInput.validate(content: req)
+    let input = try req.content.decode(DailyCalorieGoalInput.self)
+    
+    guard let goal = try await user.$dailyCalorieGoal.get(on: req.db) else {
+      throw DailyCalorieGoalError.notFound
+    }
+    
+    apply(input: input, to: goal)
+    
+    try await goal.update(on: req.db)
+    
+    return try DailyCalorieGoalOutput(goal)
+  }
+  
+  @Sendable
+  func delete(req: Request) async throws -> HTTPStatus {
+    let user = try req.auth.require(User.self)
+    
+    guard let goal = try await user.$dailyCalorieGoal.get(on: req.db) else {
+      throw DailyCalorieGoalError.notFound
+    }
+    
+    try await goal.delete(on: req.db)
+    
+    return .noContent
+  }
+  
+  private func apply(input: DailyCalorieGoalInput, to goal: DailyCalorieGoal) {
+    goal.category = input.category
+    goal.physicalActivityLevel = input.category == .automatic
+    ? input.physicalActivityLevel
+    : nil
+    goal.customEnergyInKilocalories = input.category == .custom
+    ? input.customEnergyInKilocalories
+    : nil
   }
 }
