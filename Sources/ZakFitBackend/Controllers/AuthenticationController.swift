@@ -39,8 +39,8 @@ struct AuthenticationController: RouteCollection {
     
     try await user.create(on: req.db)
 
-    return try await makeAuthResponse(for: user,
-                                      req: req)
+    return try await AuthenticationController.makeAuthResponse(for: user,
+                                                               req: req)
       .encodeResponse(status: .created, for: req)
   }
   
@@ -57,15 +57,16 @@ struct AuthenticationController: RouteCollection {
       throw AuthError.unauthorized
     }
     
-    guard try await req.password.async.verify(input.password, created: user.passwordHash) else {
+    guard try await req.password.async.verify(input.password,
+                                              created: user.passwordHash) else {
       throw AuthError.unauthorized
     }
     
-    return try await makeAuthResponse(for: user,
-                                      req: req)
+    return try await AuthenticationController.makeAuthResponse(for: user,
+                                                               req: req)
   }
   
-  private func makeAuthResponse(for user: User,
+  static func makeAuthResponse(for user: User,
                                 req: Request) async throws -> AuthOutput {
     let token = try await UserJWTPayload.generateToken(for: user,
                                                        req: req)

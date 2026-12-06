@@ -40,7 +40,7 @@ struct AuthRegisterInput: Content {
     self.lastName = try container.decode(String.self,
                                          forKey: .lastName).trimmed
     self.email = try container.decode(String.self,
-                                      forKey: .email).trimmed
+                                      forKey: .email).trimmed.lowercased()
     self.password = try container.decode(String.self,
                                          forKey: .password)
     self.personGender = try container.decode(PersonGender.self,
@@ -104,6 +104,19 @@ extension AuthRegisterInput {
 struct AuthLogInInput: Content {
   let email: String
   let password: String
+  
+  enum CodingKeys: String, CodingKey {
+    case email
+    case password
+  }
+  
+  init(from decoder: any Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    self.email = try container.decode(String.self,
+                                      forKey: .email).trimmed.lowercased()
+    self.password = try container.decode(String.self,
+                                         forKey: .password)
+  }
 }
 
 extension AuthLogInInput: Validatable {
