@@ -48,6 +48,9 @@ final class User: Model, @unchecked Sendable {
   @OptionalChild(for: \.$user)
   var dailyCalorieGoal: DailyCalorieGoal?
   
+  @Children(for: \.$user)
+  var physicalActivityGoals: [PhysicalActivityGoal]
+  
   @Timestamp(key: "created_at", on: .create)
   var createdAt: Date?
   

@@ -87,4 +87,18 @@ enum Constraints {
       static let validator: Validator<UInt16> = .range(500...8_000)
     }
   }
+  
+  enum PhysicalActivityGoal {
+    enum TrainingFrequency {
+      static let validator: Validator<UInt32> = .range(1...128)
+    }
+    
+    enum BurnedCalories {
+      static let validator: Validator<UInt32> = .range(10...320_000)
+    }
+    
+    enum SessionDuration {
+      static let validator: Validator<UInt32> = .range(1...36_000)
+    }
+  }
 }

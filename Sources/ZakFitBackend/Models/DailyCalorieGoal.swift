@@ -39,6 +39,6 @@ final class DailyCalorieGoal: Model, @unchecked Sendable {
     self.category = category
     self.physicalActivityLevel = physicalActivityLevel
     self.customEnergyInKilocalories = customEnergyInKilocalories
-      self.$user.id = userID
+    self.$user.id = userID
   }
 }

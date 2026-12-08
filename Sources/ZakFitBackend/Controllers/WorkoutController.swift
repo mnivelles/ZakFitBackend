@@ -89,7 +89,7 @@ struct WorkoutController: RouteCollection {
         .sort(by: { $0.physicalActivity.frName.localizedCaseInsensitiveCompare($1.physicalActivity.frName) == .orderedAscending })
     }
     
-    return try workouts.map { try WorkoutOutput($0) }
+    return try workouts.map(WorkoutOutput.init)
   }
   
   @Sendable
