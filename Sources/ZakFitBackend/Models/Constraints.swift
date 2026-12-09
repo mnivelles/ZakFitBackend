@@ -48,7 +48,7 @@ enum Constraints {
     }
     
     enum DurationInMinutes {
-      static let validator: Validator<UInt16> = .range(1...720) // 1min à 12h
+      static let validator: Validator<UInt16> = .range(1...1440) // 1min à 24h
     }
     
     enum EnergyBurnedInKilocalories {
@@ -84,7 +84,7 @@ enum Constraints {
   
   enum CalorieGoal {
     enum EnergyInKilocalories {
-      static let validator: Validator<UInt16> = .range(500...8_000)
+      static let validator: Validator<UInt16> = .range(100...8_000)
     }
   }
   

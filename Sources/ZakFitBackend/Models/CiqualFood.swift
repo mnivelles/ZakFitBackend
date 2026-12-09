@@ -24,16 +24,16 @@ final class CiqualFood: Model, @unchecked Sendable {
   @Field(key: "category")
   var category: String
   
-  @Field(key: "kilocalories_per_100g")
+  @OptionalField(key: "kilocalories_per_100g")
   var kilocaloriesPer100g: Double?
   
-  @Field(key: "proteins_per_100g")
+  @OptionalField(key: "proteins_per_100g")
   var proteinsPer100g: Double?
   
-  @Field(key: "carbohydrates_per_100g")
+  @OptionalField(key: "carbohydrates_per_100g")
   var carbohydratesPer100g: Double?
   
-  @Field(key: "fat_per_100g")
+  @OptionalField(key: "fat_per_100g")
   var fatPer100g: Double?
   
   init() {}

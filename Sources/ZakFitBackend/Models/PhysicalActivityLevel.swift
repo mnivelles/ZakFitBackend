@@ -8,10 +8,10 @@
 
 enum PhysicalActivityLevel: String, Codable, CaseIterable {
   case sedentary
-  case lightlyActive
-  case moderatelyActive
-  case veryActive
-  case extraActive
+  case lightlyActive = "lightly_active"
+  case moderatelyActive = "moderately_active"
+  case veryActive = "very_active"
+  case extraActive = "extra_active"
   
   static let schema: String = "physical_activity_levels"
   

@@ -15,7 +15,7 @@ final class Workout: Model, @unchecked Sendable {
   @ID(key: .id)
   var id: UUID?
   
-  @Enum(key: "physical_activity")
+  @Enum(key: "physical_activity") 
   var physicalActivity: PhysicalActivity
   
   @Field(key: "date_time")

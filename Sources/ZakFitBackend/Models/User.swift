@@ -45,6 +45,12 @@ final class User: Model, @unchecked Sendable {
   @Field(key: "allergens")
   var allergens: Set<Allergen>
   
+  @Children(for: \.$user)
+  var meals: [Meal]
+  
+  @Children(for: \.$user)
+  var workouts: [Workout]
+  
   @OptionalChild(for: \.$user)
   var dailyCalorieGoal: DailyCalorieGoal?
   
