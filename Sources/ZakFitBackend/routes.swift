@@ -13,4 +13,5 @@ func routes(_ app: Application) throws {
   try app.register(collection: MealController())
   try app.register(collection: DailyCalorieGoalController())
   try app.register(collection: PhysicalActivityGoalController())
+  try app.register(collection: DailyMacronutrientGoalController())
 }

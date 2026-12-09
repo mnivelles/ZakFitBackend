@@ -101,4 +101,10 @@ enum Constraints {
       static let validator: Validator<UInt32> = .range(1...36_000)
     }
   }
+  
+  enum MacronutrientGoal {
+    enum MassInGrams {
+      static let validator: Validator<UInt16> = .range(1...5_000)
+    }
+  }
 }

@@ -29,6 +29,7 @@ func configure(_ app: Application) async throws {
   app.migrations.add(CreateMealFoodItemMigration())
   app.migrations.add(CreateDailyCalorieGoalMigration())
   app.migrations.add(CreatePhysicalActivityGoalMigration())
+  app.migrations.add(CreateDailyMacronutrientGoalMigration())
   
   try await app.autoMigrate()
   
