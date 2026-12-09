@@ -43,13 +43,15 @@ struct DailyCalorieGoalOutput: Content {
   let category: DailyCalorieGoal.Category
   let physicalActivityLevel: PhysicalActivityLevel?
   let customEnergyInKilocalories: UInt16?
+  let currentValue: UInt16?
 }
 
 extension DailyCalorieGoalOutput {
-  init(_ goal: DailyCalorieGoal) throws {
+  init(_ goal: DailyCalorieGoal, currentValue: UInt16? = nil) throws {
     self.id = try goal.requireID()
     self.category = goal.category
     self.physicalActivityLevel = goal.physicalActivityLevel
     self.customEnergyInKilocalories = goal.customEnergyInKilocalories
+    self.currentValue = currentValue
   }
 }
