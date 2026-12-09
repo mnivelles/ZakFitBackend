@@ -7,6 +7,7 @@
 //  
 
 import Fluent
+import FluentSQL
 import Vapor
 
 struct DailyCalorieGoalController: RouteCollection {
@@ -25,6 +26,50 @@ struct DailyCalorieGoalController: RouteCollection {
   
   @Sendable
   func create(req: Request) async throws -> Response {
+    let user = try req.auth.require(User.self)
+    let userID = try user.requireID()
+    
+    try DailyCalorieGoalInput.validate(content: req)
+    let input = try req.content.decode(DailyCalorieGoalInput.self)
+    
+    guard let sql = req.db as? any SQLDatabase else {
+      throw Abort(.internalServerError, reason: "Database does not support SQL")
+    }
+    
+    let id = UUID()
+    let activityLevel: PhysicalActivityLevel? = input.category == .automatic
+    ? input.physicalActivityLevel : nil
+    let customEnergy: UInt16? = input.category == .custom
+    ? input.customEnergyInKilocalories : nil
+    
+    do {
+      try await sql.raw("""
+      INSERT INTO \(ident: DailyCalorieGoal.schema)
+        (id, category, physical_activity_level, custom_energy_in_kilocalories, user_id)
+      VALUES
+        (\(bind: id),
+         \(bind: input.category.rawValue),
+         \(bind: activityLevel?.rawValue),
+         \(bind: customEnergy.map { Int($0) }),
+         \(bind: userID))
+      """)
+      .run()
+    } catch let error as any DatabaseError where error.isConstraintFailure {
+      throw DailyCalorieGoalError.alreadyExists
+    }
+    
+    let output = DailyCalorieGoalOutput(
+      id: id,
+      category: input.category,
+      physicalActivityLevel: activityLevel,
+      customEnergyInKilocalories: customEnergy
+    )
+    
+    return try await output.encodeResponse(status: .created, for: req)
+  }
+  
+  @Sendable
+  func createFluent(req: Request) async throws -> Response {
     let user = try req.auth.require(User.self)
     let userID = try user.requireID()
     
@@ -53,6 +98,32 @@ struct DailyCalorieGoalController: RouteCollection {
   
   @Sendable
   func show(req: Request) async throws -> DailyCalorieGoalOutput {
+    let user = try req.auth.require(User.self)
+    let userID = try user.requireID()
+    
+    guard let sql = req.db as? any SQLDatabase else {
+      throw Abort(.internalServerError, reason: "Database does not support SQL")
+    }
+    
+    guard let output = try await sql.raw("""
+    SELECT id, category, physical_activity_level, custom_energy_in_kilocalories
+    FROM \(ident: DailyCalorieGoal.schema)
+    WHERE user_id = \(bind: userID)
+    LIMIT 1
+    """)
+      .first(
+        decoding: DailyCalorieGoalOutput.self,
+        keyDecodingStrategy: .convertFromSnakeCase
+      )
+            else {
+      throw DailyCalorieGoalError.notFound
+    }
+    
+    return output
+  }
+  
+  @Sendable
+  func showFluent(req: Request) async throws -> DailyCalorieGoalOutput {
     let user = try req.auth.require(User.self)
     
     guard let goal = try await user.$dailyCalorieGoal.get(on: req.db) else {
