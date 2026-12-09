@@ -32,7 +32,29 @@ func configure(_ app: Application) async throws {
   
   try await app.autoMigrate()
   
-  // register routes
+  let corsConfiguration = CORSMiddleware
+    .Configuration(allowedOrigin: .any([
+      "http://localhost:8080",
+      "http://127.0.0.1:8080",
+    ]),
+                   allowedMethods: [
+                    .GET,
+                    .POST,
+                    .PUT,
+                    .PATCH,
+                    .DELETE,
+                    .OPTIONS,
+                   ],
+                   allowedHeaders: [
+                    .accept,
+                    .authorization,
+                    .contentType,
+                    .origin,
+                   ],
+                   cacheExpiration: 10)
+  let corsMiddleware = CORSMiddleware(configuration: corsConfiguration)
+  app.middleware.use(corsMiddleware, at: .beginning)
+  
   try routes(app)
   
   app.passwords.use(.bcrypt)
