@@ -46,3 +46,9 @@ final class Meal: Model, @unchecked Sendable {
     self.$user.id = userID
   }
 }
+
+extension Meal {
+  var totalKilocalories: Double {
+    foodItems.reduce(0.0) { $0 + $1.kilocalories }
+  }
+}

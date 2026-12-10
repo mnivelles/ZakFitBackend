@@ -221,28 +221,8 @@ struct DailyCalorieGoalController: RouteCollection {
       }
       .all()
     
-    let totalCalories = meals
-      .flatMap(\.foodItems)
-      .reduce(0.0) { partialResult, item in
-        partialResult + calories(for: item)
-      }
+    let totalCalories = meals.reduce(0.0) { $0 + $1.totalKilocalories }
     
     return UInt16(clamping: Int(totalCalories.rounded()))
-  }
-  
-  private func calories(for item: MealFoodItem) -> Double {
-    switch item.foodSource {
-    case .custom:
-      return Double(item.customEnergyInKilocalories ?? 0)
-      
-    case .ciqual:
-      guard let kcalPer100g = item.ciqualFood?.kilocaloriesPer100g else {
-        return 0
-      }
-      return NutritionUtils.getKilocalories(
-        quantityInGrams: Double(item.quantity),
-        kcalPer100g: kcalPer100g
-      )
-    }
   }
 }

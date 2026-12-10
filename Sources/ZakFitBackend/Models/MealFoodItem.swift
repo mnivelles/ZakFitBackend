@@ -66,3 +66,15 @@ final class MealFoodItem: Model, @unchecked Sendable {
     self.quantityUnit = quantityUnit
   }
 }
+
+extension MealFoodItem {
+  var kilocalories: Double {
+    switch foodSource {
+    case .ciqual:
+      guard let kcalPer100g = ciqualFood?.kilocaloriesPer100g else { return 0 }
+      return NutritionUtils.getKilocalories(quantityInGrams: Double(quantity), kcalPer100g: kcalPer100g)
+    case .custom:
+      return Double(customEnergyInKilocalories ?? 0)
+    }
+  }
+}
