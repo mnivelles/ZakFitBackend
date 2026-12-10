@@ -17,6 +17,7 @@ struct AuthRegisterInput: Content {
   let birthYear: UInt16
   let massInKilograms: UInt8
   let heightInCentimeters: UInt8
+  let healthGoal: HealthGoal
   let dietaryPreferences: [DietaryPreference]
   let allergens: [Allergen]
   
@@ -29,6 +30,7 @@ struct AuthRegisterInput: Content {
     case birthYear
     case massInKilograms
     case heightInCentimeters
+    case healthGoal
     case dietaryPreferences
     case allergens
   }
@@ -51,6 +53,8 @@ struct AuthRegisterInput: Content {
                                                 forKey: .massInKilograms)
     self.heightInCentimeters = try container.decode(UInt8.self,
                                                     forKey: .heightInCentimeters)
+    self.healthGoal = try container.decode(HealthGoal.self,
+                                           forKey: .healthGoal)
     self.dietaryPreferences = try container.decodeIfPresent([DietaryPreference].self,
                                                             forKey: .dietaryPreferences) ?? []
     self.allergens = try container.decodeIfPresent([Allergen].self,
@@ -95,6 +99,7 @@ extension AuthRegisterInput {
       birthYear: birthYear,
       massInKilograms: massInKilograms,
       heightInCentimeters: heightInCentimeters,
+      healthGoal: healthGoal,
       dietaryPreferences: Set(dietaryPreferences),
       allergens: Set(allergens)
     )

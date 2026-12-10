@@ -99,6 +99,7 @@ struct UserController: RouteCollection {
     user.birthYear = input.birthYear
     user.massInKilograms = input.massInKilograms
     user.heightInCentimeters = input.heightInCentimeters
+    user.healthGoal = input.healthGoal
     user.dietaryPreferences = Set(input.dietaryPreferences)
     user.allergens = Set(input.allergens)
   }

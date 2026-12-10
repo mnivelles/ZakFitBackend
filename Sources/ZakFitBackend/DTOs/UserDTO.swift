@@ -18,6 +18,7 @@ struct UserOutput: Content {
   let birthYear: UInt16
   let massInKilograms: UInt8
   let heightInCentimeters: UInt8
+  let healthGoal: HealthGoal
   let dietaryPreferences: Set<DietaryPreference>
   let allergens: Set<Allergen>
 }
@@ -32,6 +33,7 @@ extension UserOutput {
     self.birthYear = user.birthYear
     self.massInKilograms = user.massInKilograms
     self.heightInCentimeters = user.heightInCentimeters
+    self.healthGoal = user.healthGoal
     self.dietaryPreferences = user.dietaryPreferences
     self.allergens = user.allergens
   }
@@ -89,6 +91,7 @@ struct UpdateUserProfileInput: Content {
   let birthYear: UInt16
   let massInKilograms: UInt8
   let heightInCentimeters: UInt8
+  let healthGoal: HealthGoal
   let dietaryPreferences: [DietaryPreference]
   let allergens: [Allergen]
   
@@ -99,6 +102,7 @@ struct UpdateUserProfileInput: Content {
     case birthYear
     case massInKilograms
     case heightInCentimeters
+    case healthGoal
     case dietaryPreferences
     case allergens
   }
@@ -117,6 +121,8 @@ struct UpdateUserProfileInput: Content {
                                                 forKey: .massInKilograms)
     self.heightInCentimeters = try container.decode(UInt8.self,
                                                     forKey: .heightInCentimeters)
+    self.healthGoal = try container.decode(HealthGoal.self,
+                                           forKey: .healthGoal)
     self.dietaryPreferences = try container.decodeIfPresent([DietaryPreference].self,
                                                             forKey: .dietaryPreferences) ?? []
     self.allergens = try container.decodeIfPresent([Allergen].self,
