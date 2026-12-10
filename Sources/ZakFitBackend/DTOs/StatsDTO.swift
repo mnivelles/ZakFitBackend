@@ -16,6 +16,7 @@ struct WeeklyStatsOutput: Content {
   let workoutsCount: UInt
   let mealsCount: UInt
   let caloriesConsumed: UInt
+  let dailyCaloriesBurned: [UInt]
 }
 
 struct MonthlyStatsOutput: Content {
@@ -24,4 +25,5 @@ struct MonthlyStatsOutput: Content {
   let workoutsCount: UInt
   let mealsCount: UInt
   let caloriesConsumed: UInt
+  let dailyCaloriesBurned: [UInt]
 }

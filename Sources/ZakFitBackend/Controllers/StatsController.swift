@@ -39,7 +39,8 @@ struct StatsController: RouteCollection {
         caloriesBurned: stats.roundedCaloriesBurned,
         workoutsCount: stats.workoutsCount,
         mealsCount: stats.mealsCount,
-        caloriesConsumed: stats.roundedCaloriesConsumed
+        caloriesConsumed: stats.roundedCaloriesConsumed,
+        dailyCaloriesBurned: stats.dailyCaloriesBurnedArray(for: interval, calendar: calendar)
       )
     }
   }
@@ -60,19 +61,39 @@ struct StatsController: RouteCollection {
         caloriesBurned: stats.roundedCaloriesBurned,
         workoutsCount: stats.workoutsCount,
         mealsCount: stats.mealsCount,
-        caloriesConsumed: stats.roundedCaloriesConsumed
+        caloriesConsumed: stats.roundedCaloriesConsumed,
+        dailyCaloriesBurned: stats.dailyCaloriesBurnedArray(for: interval, calendar: calendar)
       )
     }
   }
-
+  
   private struct PeriodAccumulator {
     var caloriesBurned: Double = 0
     var workoutsCount: UInt = 0
     var mealsCount: UInt = 0
     var caloriesConsumed: Double = 0
+    var burnedCaloriesByDayStart: [Date: Double] = [:]
     
     var roundedCaloriesBurned: UInt { UInt(max(0, caloriesBurned.rounded())) }
     var roundedCaloriesConsumed: UInt { UInt(max(0, caloriesConsumed.rounded())) }
+    
+    func dailyCaloriesBurnedArray(for interval: DateInterval, calendar: Calendar) -> [UInt] {
+      var dailyValues: [UInt] = []
+      var cursorDay = calendar.startOfDay(for: interval.start)
+      
+      while cursorDay < interval.end {
+        let kcal = burnedCaloriesByDayStart[cursorDay] ?? 0
+        dailyValues.append(UInt(max(0, kcal.rounded())))
+        
+        guard let nextDay = calendar.date(byAdding: .day, value: 1, to: cursorDay),
+              nextDay > cursorDay else {
+          break
+        }
+        cursorDay = calendar.startOfDay(for: nextDay)
+      }
+      
+      return dailyValues
+    }
   }
   
   private func computePeriods(
@@ -117,7 +138,7 @@ struct StatsController: RouteCollection {
     
     return results
   }
-
+  
   private func fetchActivities(
     userID: User.IDValue,
     from startDate: Date,
@@ -156,8 +177,12 @@ struct StatsController: RouteCollection {
     
     for workout in workouts {
       guard let periodStart = calendar.dateInterval(of: component, for: workout.dateTime)?.start else { continue }
+      let burnedCalories = Double(workout.energyBurnedInKilocalories ?? 0)
+      let dayStart = calendar.startOfDay(for: workout.dateTime)
+      
       accumulators[periodStart, default: PeriodAccumulator()].workoutsCount += 1
-      accumulators[periodStart, default: PeriodAccumulator()].caloriesBurned += Double(workout.energyBurnedInKilocalories ?? 0)
+      accumulators[periodStart, default: PeriodAccumulator()].caloriesBurned += burnedCalories
+      accumulators[periodStart, default: PeriodAccumulator()].burnedCaloriesByDayStart[dayStart, default: 0] += burnedCalories
     }
     
     for meal in meals {
