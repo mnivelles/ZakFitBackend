@@ -23,7 +23,7 @@ struct CiqualFoodController: RouteCollection {
   
   @Sendable
   func list(req: Request) async throws -> [CiqualFoodOutput] {
-    let limit = 50
+    let limit = 60
     let minimumLength: UInt = 2
     
     let input = try req.query.decode(CiqualFoodSearchQuery.self)

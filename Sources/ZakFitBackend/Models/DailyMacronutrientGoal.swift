@@ -18,7 +18,7 @@ final class DailyMacronutrientGoal: Model, @unchecked Sendable {
   @Enum(key: "category")
   var category: DailyMacronutrientGoal.Category
   
-  @Field(key: "O")
+  @Field(key: "mass_in_grams")
   var massInGrams: UInt16
   
   @Parent(key: "user_id")
