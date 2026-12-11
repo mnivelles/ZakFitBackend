@@ -9,12 +9,12 @@
 import Vapor
 
 enum AuthError: AbortError {
-  case passwordOrEmailFailed
+  case unableToCreateAccount
   case unauthorized
   
   var status: HTTPResponseStatus {
     switch self {
-    case .passwordOrEmailFailed:
+    case .unableToCreateAccount:
         .badRequest
     case .unauthorized:
         .unauthorized
@@ -23,8 +23,8 @@ enum AuthError: AbortError {
   
   var reason: String {
     switch self {
-    case .passwordOrEmailFailed:
-      "Incorrect email or password"
+    case .unableToCreateAccount:
+      "Unable to create account"
     case .unauthorized:
       "Invalid credentials"
     }

@@ -30,7 +30,7 @@ struct AuthenticationController: RouteCollection {
       .first() == nil else {
       // Note: une réponse non spécifique pour ne pas dire que
       // le courriel est dèjà utilisé
-      throw AuthError.passwordOrEmailFailed
+      throw AuthError.unableToCreateAccount
     }
     
     let passwordHash = try await req.password.async.hash(input.password)
