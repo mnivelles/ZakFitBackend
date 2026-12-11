@@ -30,6 +30,9 @@ let package = Package(
         
         .product(name: "JWT", package: "jwt")
       ],
+      resources: [
+        .copy("Resources/table_ciqual.csv")
+      ],
       swiftSettings: swiftSettings
     ),
     .testTarget(

@@ -39,11 +39,29 @@ final class User: Model, @unchecked Sendable {
   @Field(key: "height_in_centimeters")
   var heightInCentimeters: UInt8
   
+  @Field(key: "health_goal")
+  var healthGoal: HealthGoal
+  
   @Field(key: "dietary_preferences")
   var dietaryPreferences: Set<DietaryPreference>
   
   @Field(key: "allergens")
   var allergens: Set<Allergen>
+  
+  @Children(for: \.$user)
+  var meals: [Meal]
+  
+  @Children(for: \.$user)
+  var workouts: [Workout]
+  
+  @OptionalChild(for: \.$user)
+  var dailyCalorieGoal: DailyCalorieGoal?
+  
+  @Children(for: \.$user)
+  var physicalActivityGoals: [PhysicalActivityGoal]
+  
+  @Children(for: \.$user)
+  var dailyMacronutrientGoals: [DailyMacronutrientGoal]
   
   @Timestamp(key: "created_at", on: .create)
   var createdAt: Date?
@@ -63,6 +81,7 @@ final class User: Model, @unchecked Sendable {
     birthYear: UInt16,
     massInKilograms: UInt8,
     heightInCentimeters: UInt8,
+    healthGoal: HealthGoal,
     dietaryPreferences: Set<DietaryPreference>,
     allergens: Set<Allergen>
   ) {
@@ -75,6 +94,7 @@ final class User: Model, @unchecked Sendable {
     self.birthYear = birthYear
     self.massInKilograms = massInKilograms
     self.heightInCentimeters = heightInCentimeters
+    self.healthGoal = healthGoal
     self.dietaryPreferences = dietaryPreferences
     self.allergens = allergens
   }

@@ -18,6 +18,12 @@ struct CreateUserMigration: AsyncMigration {
     }
     let personGender = try await pgBuilder.create()
     
+    var hgBuilder = database.enum(HealthGoal.schema)
+    for currentGoal in HealthGoal.allCases {
+      hgBuilder = hgBuilder.case(currentGoal.rawValue)
+    }
+    let goal = try await hgBuilder.create()
+    
     try await database.schema(User.schema)
       .id()
       .field("first_name", .sql(unsafeRaw: "VARCHAR(50)"), .required)
@@ -28,6 +34,7 @@ struct CreateUserMigration: AsyncMigration {
       .field("birth_year", .uint16, .required)
       .field("mass_in_kilograms", .uint8, .required)
       .field("height_in_centimeters", .uint8, .required)
+      .field("health_goal", goal, .required)
       .field("dietary_preferences", .json, .required)
       .field("allergens", .json, .required)
       .field("created_at", .datetime)
@@ -40,6 +47,10 @@ struct CreateUserMigration: AsyncMigration {
     try await database.schema(User.schema)
       .delete()
     
-    try await database.enum(PersonGender.schema).delete()
+    try await database.enum(PersonGender.schema)
+      .delete()
+    
+    try await database.enum(HealthGoal.schema)
+      .delete()
   }
 }

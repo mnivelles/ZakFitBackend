@@ -1,7 +1,0 @@
-#  À faire
-
-- [ ] Configurer CORS
-- [ ] Configurer GatekeeperMiddleware
-- [ ] Ajouter un Validator pour password, le mettre dans Constraints.User et l'utiliser dans AuthSignUpInput.validations
-- [x] req.password.async.hash au lieu de try Bcrypt.hash pour ne pas bloquer
-

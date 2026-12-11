@@ -7,8 +7,8 @@
 //  
 
 enum PersonGender: String, Codable, CaseIterable {
-  case man
-  case woman
+  case male
+  case female
   case other
   
   static let schema: String = "person_genders"

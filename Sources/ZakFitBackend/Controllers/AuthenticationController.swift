@@ -18,7 +18,8 @@ struct AuthenticationController: RouteCollection {
     publicAuth.post("login", use: logIn)
   }
   
-  private func register(req: Request) async throws -> Response {
+  @Sendable
+  func register(req: Request) async throws -> Response {
     try AuthRegisterInput.validate(content: req)
     
     let input = try req.content.decode(AuthRegisterInput.self)
@@ -29,7 +30,7 @@ struct AuthenticationController: RouteCollection {
       .first() == nil else {
       // Note: une réponse non spécifique pour ne pas dire que
       // le courriel est dèjà utilisé
-      throw AuthError.passwordOrEmailFailed
+      throw AuthError.unableToCreateAccount
     }
     
     let passwordHash = try await req.password.async.hash(input.password)
@@ -38,12 +39,13 @@ struct AuthenticationController: RouteCollection {
     
     try await user.create(on: req.db)
 
-    return try await makeAuthResponse(for: user,
-                                      req: req)
+    return try await AuthenticationController.makeAuthResponse(for: user,
+                                                               req: req)
       .encodeResponse(status: .created, for: req)
   }
   
-  private func logIn(req: Request) async throws -> AuthOutput {
+  @Sendable
+  func logIn(req: Request) async throws -> AuthOutput {
     try AuthLogInInput.validate(content: req)
     
     let input = try req.content.decode(AuthLogInInput.self)
@@ -55,15 +57,16 @@ struct AuthenticationController: RouteCollection {
       throw AuthError.unauthorized
     }
     
-    guard try await req.password.async.verify(input.password, created: user.passwordHash) else {
+    guard try await req.password.async.verify(input.password,
+                                              created: user.passwordHash) else {
       throw AuthError.unauthorized
     }
     
-    return try await makeAuthResponse(for: user,
-                                      req: req)
+    return try await AuthenticationController.makeAuthResponse(for: user,
+                                                               req: req)
   }
   
-  private func makeAuthResponse(for user: User,
+  static func makeAuthResponse(for user: User,
                                 req: Request) async throws -> AuthOutput {
     let token = try await UserJWTPayload.generateToken(for: user,
                                                        req: req)
