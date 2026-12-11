@@ -1,6 +1,15 @@
 # ZakFitBackend
 
-💧 A project built with the Vapor web framework.
+Backend de Zakfit, application de suivi des repas et des entrainements.
+
+## Utilisateurs
+Trois utilisateurs sont déjà présents dans la base de données :
+- Hiroyuki Sawano (hiroyuki@sawano.jp)
+- Camille Durand (camille@durand.fr)
+- Sasha Hamel (sasha@hamel.me)
+
+Le mot de passe des utilisateurs est "Mot2Passe".
+Hiroyuki Sawano contient des données d'exemple.
 
 ## Getting Started
 
